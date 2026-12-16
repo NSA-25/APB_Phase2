@@ -1,0 +1,46 @@
+<Activity x:Class="C_R12_PurchaseOrderFailure"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="io_Decisions" Type="InOutArgument(jn:JObject)"/>
+  <x:Property Name="in_Lines" Type="InArgument(jn:JArray)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R12 -->
+ <Sequence DisplayName="C-R12 • Handle three HTTP 500 responses" sap2010:WorkflowViewState.IdRef="Sequence_1" sap2010:Annotation.AnnotationText="Change only this order's lines. Their price, quantity and supplier stay intact. The preliminary PO number is already null.">
+  <ui:LogMessage Level="Warn" DisplayName="Log the affected order size" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">"C-R12 PO_CREATION_FAILED for " + in_Lines.Count + " lines. Budget remains allocated."</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+  <ui:ForEach x:TypeArguments="jn:JToken" DisplayName="Refer every affected SKU for review" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+   <ui:ForEach.Values><InArgument x:TypeArguments="sc:IEnumerable"><CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_Lines</CSharpValue></InArgument></ui:ForEach.Values>
+   <ui:ForEach.Body><ActivityAction x:TypeArguments="jn:JToken">
+    <ActivityAction.Argument><DelegateInArgument x:TypeArguments="jn:JToken" Name="line"/></ActivityAction.Argument>
+    <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+     <Assign DisplayName="Change the approval to manual review" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To><OutArgument x:TypeArguments="jn:JToken"><CSharpReference x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">io_Decisions[(string)line["sku"]]["outcome"]</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="jn:JToken"><CSharpValue x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">new JValue("MANUAL_REVIEW")</CSharpValue></InArgument></Assign.Value>
+     </Assign>
+     <Assign DisplayName="Replace reasons with PO creation failure" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To><OutArgument x:TypeArguments="jn:JToken"><CSharpReference x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">io_Decisions[(string)line["sku"]]["reason_codes"]</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="jn:JToken"><CSharpValue x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">new JArray("PO_CREATION_FAILED")</CSharpValue></InArgument></Assign.Value>
+     </Assign>
+    </Sequence>
+   </ActivityAction></ui:ForEach.Body>
+  </ui:ForEach>
+ </Sequence>
+</Activity>

@@ -1,0 +1,87 @@
+<Activity x:Class="C_R14_Notifications"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_BaseUrl" Type="InArgument(x:String)"/>
+  <x:Property Name="in_Decisions" Type="InArgument(jn:JObject)"/>
+  <x:Property Name="in_Data" Type="InArgument(jn:JObject)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R14 -->
+ <Sequence DisplayName="C-R14 • Send required notifications" sap2010:WorkflowViewState.IdRef="Sequence_1" sap2010:Annotation.AnnotationText="Use final decisions only. Each successful PO gets one confirmation. Critical reviews require both managers.">
+  <Sequence.Variables>
+   <Variable Name="recipients" x:TypeArguments="jn:JToken"/><Variable Name="reviews" x:TypeArguments="jn:JArray"/>
+   <Variable Name="confirmations" x:TypeArguments="jn:JArray"/><Variable Name="procurement" x:TypeArguments="jn:JArray"/><Variable Name="warehouse" x:TypeArguments="jn:JArray"/>
+  </Sequence.Variables>
+  <Assign DisplayName="Use configured manager addresses" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="jn:JToken"><CSharpReference x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">recipients</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JToken"><CSharpValue x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_Data["config"]["notification_recipients"]</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Collect one email per successful order" sap2010:WorkflowViewState.IdRef="Assign_2">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">confirmations</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">new JArray(in_Decisions.Properties().Select(p =&gt; p.Value).Where(d =&gt; (string)d["outcome"] == "ORDER_CREATED").GroupBy(d =&gt; (string)d["po_number"],StringComparer.Ordinal).Select(group =&gt; new JObject(
+    new JProperty("template","po_created"),new JProperty("recipient_role","SUPPLIER"),
+    new JProperty("recipient",in_Data["suppliers"].Single(s =&gt; (string)s["supplier_id"] == (string)group.First()["supplier_id"])["email"]),new JProperty("po_number",group.Key))))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Find all final review items" sap2010:WorkflowViewState.IdRef="Assign_3">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">reviews</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">new JArray(in_Data["items"].Where(i =&gt; (string)in_Decisions[(string)i["sku"]]["outcome"] == "MANUAL_REVIEW"))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Prepare procurement reviews" sap2010:WorkflowViewState.IdRef="Assign_4">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">procurement</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">new JArray(reviews.Select(i =&gt; new JObject(new JProperty("template","replenishment_review"),new JProperty("recipient_role","PROCUREMENT_MANAGER"),new JProperty("recipient",recipients["PROCUREMENT_MANAGER"]),new JProperty("sku",i["sku"]))))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Prepare warehouse alerts only for critical reviews" sap2010:WorkflowViewState.IdRef="Assign_5">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">warehouse</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">new JArray(reviews.Where(i =&gt; (string)i["criticality"] == "A").Select(i =&gt; new JObject(new JProperty("template","stockout_risk"),new JProperty("recipient_role","WAREHOUSE_MANAGER"),new JProperty("recipient",recipients["WAREHOUSE_MANAGER"]),new JProperty("sku",i["sku"]))))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:ForEach x:TypeArguments="jn:JToken" DisplayName="Send confirmations and review alerts" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+   <ui:ForEach.Values><InArgument x:TypeArguments="sc:IEnumerable"><CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">confirmations.Concat(procurement).Concat(warehouse).ToArray()</CSharpValue></InArgument></ui:ForEach.Values>
+   <ui:ForEach.Body><ActivityAction x:TypeArguments="jn:JToken">
+    <ActivityAction.Argument><DelegateInArgument x:TypeArguments="jn:JToken" Name="notice"/></ActivityAction.Argument>
+    <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+     <Sequence.Variables><Variable Name="receipt" x:TypeArguments="x:String"/><Variable Name="key" x:TypeArguments="x:String"/></Sequence.Variables>
+     <Assign DisplayName="Key by PO or SKU and template" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">key</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">((string)notice["po_number"] ?? (string)notice["sku"]) + ":" + (string)notice["template"]</CSharpValue></InArgument></Assign.Value>
+     </Assign>
+     <ui:InvokeWorkflowFile DisplayName="Submit one notification" WorkflowFileName="Workflows\SubmitWrite.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+      <ui:InvokeWorkflowFile.Arguments>
+       <InArgument x:TypeArguments="x:String" x:Key="in_Path">notifications</InArgument>
+       <InArgument x:TypeArguments="x:String" x:Key="in_BaseUrl"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">in_BaseUrl</CSharpValue></InArgument>
+       <InArgument x:TypeArguments="x:String" x:Key="in_Key"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">key</CSharpValue></InArgument>
+       <InArgument x:TypeArguments="jn:JObject" x:Key="in_Payload"><CSharpValue x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">(JObject)notice</CSharpValue></InArgument>
+       <OutArgument x:TypeArguments="x:String" x:Key="out_Receipt"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_7">receipt</CSharpReference></OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+     </ui:InvokeWorkflowFile>
+     <If DisplayName="Check notification acknowledgment" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">string.IsNullOrEmpty(receipt)</CSharpValue></InArgument></If.Condition>
+      <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+       <ui:LogMessage Level="Warn" DisplayName="Skip after three confirmed 500s" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_12">"C-R14 skipped after three HTTP 500 responses " + key</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+      </Sequence></If.Then>
+      <If.Else><Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4">
+       <ui:LogMessage Level="Info" DisplayName="Record delivery" sap2010:WorkflowViewState.IdRef="LogMessage_2"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_13">"C-R14 sent " + receipt</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+      </Sequence></If.Else>
+     </If>
+    </Sequence>
+   </ActivityAction></ui:ForEach.Body>
+  </ui:ForEach>
+ </Sequence>
+</Activity>

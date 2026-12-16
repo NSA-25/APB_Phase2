@@ -1,0 +1,67 @@
+<Activity x:Class="C_R09_BudgetValidation"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_Item" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_Best" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_Increase" Type="InArgument(x:Boolean)"/>
+  <x:Property Name="in_Centers" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="io_Spent" Type="InOutArgument(g:Dictionary(x:String,x:Decimal))"/>
+  <x:Property Name="out_Decision" Type="OutArgument(jn:JObject)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R09 -->
+ <Sequence DisplayName="C-R09 • Allocate cost center budget" sap2010:WorkflowViewState.IdRef="Sequence_1" sap2010:Annotation.AnnotationText="Check budget even when C-R08 failed. Only approved items reserve funds. PO failures never release funds.">
+  <Sequence.Variables>
+   <Variable Name="center" x:TypeArguments="x:String"/><Variable Name="budget" x:TypeArguments="x:Decimal"/>
+   <Variable Name="proposed" x:TypeArguments="x:Decimal"/><Variable Name="reasons" x:TypeArguments="jn:JArray"/>
+  </Sequence.Variables>
+  <Assign DisplayName="Identify the paying center" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">center</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">(string)in_Item["cost_center"]</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Read remaining budget supplied by Hub" sap2010:WorkflowViewState.IdRef="Assign_2">
+   <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">budget</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">decimal.Parse((string)in_Centers.Single(c =&gt; (string)c["cost_center"] == center)["budget_ron"],CultureInfo.InvariantCulture)</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Calculate spending if approved" sap2010:WorkflowViewState.IdRef="Assign_3">
+   <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">proposed</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">io_Spent[center] + (decimal)in_Best["total"]</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Keep price and budget violations in rule order" sap2010:WorkflowViewState.IdRef="Assign_4">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">reasons</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">new JArray(new string[] { in_Increase ? "PRICE_INCREASE_REVIEW" : null, proposed &gt; budget ? "BUDGET_EXCEEDED" : null }.Where(code =&gt; code != null))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <If DisplayName="Reserve funds only after both checks pass" sap2010:WorkflowViewState.IdRef="If_1">
+   <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">reasons.Count == 0</CSharpValue></InArgument></If.Condition>
+   <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Assign DisplayName="Commit the allocation" sap2010:WorkflowViewState.IdRef="Assign_5">
+     <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">io_Spent[center]</CSharpReference></OutArgument></Assign.To>
+     <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">proposed</CSharpValue></InArgument></Assign.Value>
+    </Assign>
+   </Sequence></If.Then>
+  </If>
+  <Assign DisplayName="Preserve the selected quote for approval or review" sap2010:WorkflowViewState.IdRef="Assign_6">
+   <Assign.To><OutArgument x:TypeArguments="jn:JObject"><CSharpReference x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">out_Decision</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JObject"><CSharpValue x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">new JObject(new JProperty("sku",in_Item["sku"]), new JProperty("outcome",reasons.Count == 0 ? "ORDER_CREATED" : "MANUAL_REVIEW"), new JProperty("reason_codes",reasons), new JProperty("supplier_id",in_Best["supplier_id"]), new JProperty("quantity",in_Best["quantity"]), new JProperty("unit_price",in_Best["unit_price"]), new JProperty("currency",in_Best["currency"]), new JProperty("total_cost_ron",((decimal)in_Best["total"]).ToString("F2",CultureInfo.InvariantCulture)), new JProperty("po_number",JValue.CreateNull()))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:LogMessage DisplayName="Log allocated funds" Level="Info" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">"C-R09 " + center + " spent=" + io_Spent[center].ToString("F2",CultureInfo.InvariantCulture) + " budget=" + budget.ToString("F2",CultureInfo.InvariantCulture)</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+ </Sequence>
+</Activity>

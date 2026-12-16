@@ -1,0 +1,44 @@
+<Activity x:Class="C_R02_StockPosition"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_Sku" Type="InArgument(x:String)"/>
+  <x:Property Name="in_Data" Type="InArgument(jn:JObject)"/>
+  <x:Property Name="out_Position" Type="OutArgument(x:Int64)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R02 -->
+ <Sequence DisplayName="C-R02 • Inventory position" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence.Variables><Variable Name="stock" x:TypeArguments="jn:JToken"/><Variable Name="incoming" x:TypeArguments="x:Int64"/></Sequence.Variables>
+  <Assign DisplayName="Find available and reserved stock" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="jn:JToken"><CSharpReference x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">stock</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JToken"><CSharpValue x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_Data["stock"].FirstOrDefault(t =&gt; (string)t["sku"] == in_Sku)</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Sum unreceived quantities from C-R11" sap2010:WorkflowViewState.IdRef="Assign_2">
+   <Assign.To><OutArgument x:TypeArguments="x:Int64"><CSharpReference x:TypeArguments="x:Int64" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">incoming</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Int64"><CSharpValue x:TypeArguments="x:Int64" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_Data["incoming"].Where(l =&gt; (string)l["sku"] == in_Sku).Sum(l =&gt; (long)l["quantity"] - (long)l["received_quantity"])</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Add net stock without clamping negative balances" sap2010:WorkflowViewState.IdRef="Assign_3">
+   <Assign.To><OutArgument x:TypeArguments="x:Int64"><CSharpReference x:TypeArguments="x:Int64" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">out_Position</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Int64"><CSharpValue x:TypeArguments="x:Int64" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">incoming + (stock == null ? 0L : (long)stock["on_hand"] - (long)stock["reserved"])</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:LogMessage Level="Trace" DisplayName="Trace available and incoming stock" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">"C-R02 " + in_Sku + " incoming=" + incoming + " net=" + (out_Position - incoming)</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+ </Sequence>
+</Activity>

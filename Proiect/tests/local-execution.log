@@ -1,0 +1,902 @@
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:03
+  "Result": "Success",
+All expected writes observed. Executions: 1
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 2
+PASS normal
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-04
+[Information] Loading business data for 0 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-04=2
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=-1 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=5.94
+[Information] C-R09 fx spent=5.94 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=19.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=19.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S2 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=19.00 budget=19.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R10 S2 po_number=SECOND lines=1
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision ORDER_CREATED [] PO=SECOND
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent SECOND:po_created
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 1
+PASS variation
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST S10:po
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST S10:po
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:06
+  "Result": "Success",
+All expected writes observed. Executions: 1
+PASS lost-response
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Warning] Reincercare 2/3 dupa status 500 (1 s): POST S10:po
+[Warning] Reincercare dupa 429 (asteptarea 1/10, 1 s): POST S10:po
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST S10:po
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST S10:po HTTP 500 count=3
+[Warning] C-R12 PO_CREATION_FAILED for 2 lines. Budget remains allocated.
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision MANUAL_REVIEW ["PO_CREATION_FAILED"] PO=
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision MANUAL_REVIEW ["PO_CREATION_FAILED"] PO=
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent E-euro:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent Z-first:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent E-euro:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] C-R14 sent Z-first:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:07
+  "Result": "Success",
+All expected writes observed. Executions: 1
+PASS po-failure
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Warning] Reincercare 2/3 dupa status 500 (1 s): POST NEW:po_created
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST NEW:po_created
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST NEW:po_created HTTP 500 count=3
+[Warning] C-R14 skipped after three HTTP 500 responses NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:06
+  "Result": "Success",
+All expected writes observed. Executions: 1
+PASS notification-failure
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST S10:po
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST S10:po
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST S10:po HTTP 500 count=2
+[Error] Stop after mixed failures and replay on restart: Ambiguous POST after mixed failures, replay key S10:po
+[Error] POST stable body and key through HubRequest: Ambiguous POST after mixed failures, replay key S10:po
+[Error] Create or replay the supplier order: Ambiguous POST after mixed failures, replay key S10:po
+[Error] Create supplier orders and finalize decisions: Ambiguous POST after mixed failures, replay key S10:po
+[Information] SablonFaza2CS execution ended in: 00:00:05
+  "Result": "Failure",
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 2
+PASS ambiguous
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Error] POST /purchase-orders key=S10:po HTTP 422 validation error
+[Error] Fail the run without replacing the key: POST /purchase-orders failed for S10:po HTTP 422
+[Error] Create or replay the supplier order: POST /purchase-orders failed for S10:po HTTP 422
+[Error] Create supplier orders and finalize decisions: POST /purchase-orders failed for S10:po HTTP 422
+[Information] SablonFaza2CS execution ended in: 00:00:03
+  "Result": "Failure",
+PASS validation
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Error] Rularea e in pauza: robotul se opreste: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] POST stable body and key through HubRequest: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] Save the final decision with its original key: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] Save final item decisions: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Information] SablonFaza2CS execution ended in: 00:00:03
+  "Result": "Failure",
+Expected pause after 1 committed writes
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 2
+PASS pause-po
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Error] Rularea e in pauza: robotul se opreste: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] POST stable body and key through HubRequest: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] Save the final decision with its original key: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] Save final item decisions: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Information] SablonFaza2CS execution ended in: 00:00:03
+  "Result": "Failure",
+Expected pause after 5 committed writes
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 2
+PASS pause-decisions
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Error] Rularea e in pauza: robotul se opreste: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] POST stable body and key through HubRequest: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] Submit one notification: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Error] Send confirmations and review alerts: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Failure",
+Expected pause after 10 committed writes
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 2
+PASS pause-notifications
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST NEW:po_created
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST NEW:po_created
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST NEW:po_created HTTP 500 count=2
+[Error] Stop after mixed failures and replay on restart: Ambiguous POST after mixed failures, replay key NEW:po_created
+[Error] POST stable body and key through HubRequest: Ambiguous POST after mixed failures, replay key NEW:po_created
+[Error] Submit one notification: Ambiguous POST after mixed failures, replay key NEW:po_created
+[Error] Send confirmations and review alerts: Ambiguous POST after mixed failures, replay key NEW:po_created
+[Information] SablonFaza2CS execution ended in: 00:00:06
+  "Result": "Failure",
+Expected stop after ambiguous notification
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 2
+PASS mixed-notification
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Warning] Reincercare 2/3 dupa status 0 (1 s): POST S10:po
+[Warning] Reincercare 3/3 dupa status 500 (1 s): POST S10:po
+[Warning] Apel esuat dupa 3 incercari (ultimul status 500): POST S10:po HTTP 500 count=2
+[Error] Stop after mixed failures and replay on restart: Ambiguous POST after mixed failures, replay key S10:po
+[Error] POST stable body and key through HubRequest: Ambiguous POST after mixed failures, replay key S10:po
+[Error] Create or replay the supplier order: Ambiguous POST after mixed failures, replay key S10:po
+[Error] Create supplier orders and finalize decisions: Ambiguous POST after mixed failures, replay key S10:po
+[Information] SablonFaza2CS execution ended in: 00:00:16
+  "Result": "Failure",
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=test-run business_date=2027-01-03
+[Information] Loading business data for 2 days in RON
+[Information] C-R11 prior open orders=2 lines through 2027-01-05=3
+[Information] Loaded items=7 suppliers=7
+[Information] Processing D-invalid priority=A
+[Information] C-R03 D-invalid position=0 reorder=0
+[Information] Processing E-euro priority=A
+[Information] C-R03 E-euro position=3 reorder=3
+[Information] C-R07 supplier=S10 qty=15 price=0.099 EUR RON total=7.43
+[Information] C-R09 fx spent=7.43 budget=7.43
+[Information] Processing F-both priority=A
+[Information] C-R03 F-both position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.101 RON RON total=11.01
+[Information] C-R09 small spent=0.00 budget=11.00
+[Information] Processing Z-first priority=A
+[Information] C-R03 Z-first position=0 reorder=0
+[Information] C-R07 supplier=S10 qty=10 price=1.10 RON RON total=11.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] Processing B-above priority=B
+[Information] C-R03 B-above position=1 reorder=0
+[Information] Processing C-retired priority=B
+[Information] Processing A-low priority=C
+[Information] C-R03 A-low position=-3 reorder=0
+[Information] C-R07 supplier=S10 qty=16 price=0.5 RON RON total=8.00
+[Information] C-R09 small spent=11.00 budget=11.00
+[Information] C-R10 S10 po_number=NEW lines=2
+[Information] C-R13 D-invalid:decision MANUAL_REVIEW ["NO_ELIGIBLE_SUPPLIER"] PO=
+[Information] C-R13 E-euro:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 F-both:decision MANUAL_REVIEW ["PRICE_INCREASE_REVIEW","BUDGET_EXCEEDED"] PO=
+[Information] C-R13 Z-first:decision ORDER_CREATED [] PO=NEW
+[Information] C-R13 B-above:decision NO_ACTION ["ABOVE_REORDER_POINT"] PO=
+[Information] C-R13 C-retired:decision NO_ACTION ["ITEM_DISCONTINUED"] PO=
+[Information] C-R13 A-low:decision MANUAL_REVIEW ["BUDGET_EXCEEDED"] PO=
+[Information] C-R14 sent NEW:po_created
+[Information] C-R14 sent A-low:replenishment_review
+[Information] C-R14 sent D-invalid:replenishment_review
+[Information] C-R14 sent F-both:replenishment_review
+[Information] C-R14 sent D-invalid:stockout_risk
+[Information] C-R14 sent F-both:stockout_risk
+[Information] report accepted for 7 items
+[Information] Completed run_id=test-run decisions=7
+[Information] SablonFaza2CS execution ended in: 00:00:04
+  "Result": "Success",
+All expected writes observed. Executions: 2
+PASS timeout

@@ -1,0 +1,993 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "A: Invoice processing and approval",
+    "version": "1.1.0",
+    "description": "API-ul proiectului A, exportat din `GET {BASE_URL}/openapi.json` al unei rulări publice. Căile sunt relative la BASE_URL-ul rulării, care se schimbă la fiecare rulare: puneți în variabila `token` partea de după /r/ din base_url (sau base_url întreg ca adresă de bază a conectorului). Fără autentificare; fiecare POST are o cheie de idempotență în antetul `Idempotency-Key`. Regulile, cheile și codurile de eroare: documentele „01 Ghid student” și „Proiect A” din pachetul cursului."
+  },
+  "paths": {
+    "/inbox": {
+      "get": {
+        "summary": "Documents to process, in canonical order",
+        "operationId": "inbox_inbox_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InboxItem"
+                  },
+                  "type": "array",
+                  "title": "Response Inbox Inbox Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{document_id}": {
+      "get": {
+        "summary": "The invoice file (UBL XML or PDF)",
+        "operationId": "get_document_documents__document_id__get",
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Document Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/xml": {},
+              "application/pdf": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/suppliers": {
+      "get": {
+        "summary": "Supplier master data",
+        "operationId": "list_suppliers_suppliers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Supplier"
+                  },
+                  "type": "array",
+                  "title": "Response List Suppliers Suppliers Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/suppliers/{cui}": {
+      "get": {
+        "summary": "One supplier by normalized CUI (digits only)",
+        "operationId": "get_supplier_suppliers__cui__get",
+        "parameters": [
+          {
+            "name": "cui",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Cui"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Supplier"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchase-orders": {
+      "get": {
+        "summary": "Purchase orders with live balances",
+        "operationId": "list_purchase_orders_purchase_orders_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PurchaseOrder"
+                  },
+                  "type": "array",
+                  "title": "Response List Purchase Orders Purchase Orders Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/purchase-orders/{po_number}": {
+      "get": {
+        "summary": "One purchase order (live balance)",
+        "operationId": "get_purchase_order_purchase_orders__po_number__get",
+        "parameters": [
+          {
+            "name": "po_number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Po Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PurchaseOrder"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/history": {
+      "get": {
+        "summary": "Decisions of earlier runs and of this run",
+        "operationId": "history_history_get",
+        "parameters": [
+          {
+            "name": "supplier_cui",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{2,10}$",
+              "title": "Supplier Cui",
+              "nullable": true
+            }
+          },
+          {
+            "name": "invoice_number",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "title": "Invoice Number",
+              "nullable": true
+            }
+          },
+          {
+            "name": "document_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "title": "Document Id",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Decision"
+                  },
+                  "title": "Response History History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/notifications": {
+      "get": {
+        "summary": "Notifications sent in this run",
+        "operationId": "list_notifications_notifications_get",
+        "parameters": [
+          {
+            "name": "document_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 64,
+              "title": "Document Id",
+              "nullable": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notification"
+                  },
+                  "title": "Response List Notifications Notifications Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Send one notification about one document",
+        "operationId": "post_notification_notifications_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Notification"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/decisions": {
+      "post": {
+        "summary": "Record the decision for one document",
+        "operationId": "post_decision_decisions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/context": {
+      "get": {
+        "tags": [
+          "common"
+        ],
+        "summary": "Get Context",
+        "operationId": "get_context_context_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Context Context Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/config": {
+      "get": {
+        "tags": [
+          "common"
+        ],
+        "summary": "Get Config",
+        "operationId": "get_config_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Config Config Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report": {
+      "post": {
+        "tags": [
+          "common"
+        ],
+        "summary": "Post Report",
+        "description": "The solution's standardized results; the latest accepted one is `state[\"report\"]`.",
+        "operationId": "post_report_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "items": {
+                    "items": {
+                      "$ref": "#/components/schemas/Report_ReportItem"
+                    },
+                    "type": "array",
+                    "maxItems": 2000,
+                    "title": "Items"
+                  },
+                  "idempotency_key": {
+                    "type": "string",
+                    "title": "Idempotency Key",
+                    "nullable": true
+                  }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "items"
+                ],
+                "title": "InvoiceReport",
+                "description": "`POST /report` body (SPEC section 11): one entry per inbox document."
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Decision": {
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "title": "Decision Id"
+          },
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "APPROVED",
+              "REJECTED",
+              "MANUAL_REVIEW",
+              "DUPLICATE"
+            ],
+            "title": "Outcome"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reason Codes"
+          },
+          "supplier_cui": {
+            "type": "string",
+            "title": "Supplier Cui",
+            "nullable": true
+          },
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice Number",
+            "nullable": true
+          },
+          "po_number": {
+            "type": "string",
+            "title": "Po Number",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "nullable": true
+          },
+          "net_amount": {
+            "type": "string",
+            "title": "Net Amount",
+            "nullable": true
+          },
+          "gross_amount": {
+            "type": "string",
+            "title": "Gross Amount",
+            "nullable": true
+          },
+          "recorded_at": {
+            "type": "string",
+            "title": "Recorded At"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "EARLIER_RUN",
+              "THIS_RUN"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision_id",
+          "document_id",
+          "outcome",
+          "reason_codes",
+          "supplier_cui",
+          "invoice_number",
+          "po_number",
+          "currency",
+          "net_amount",
+          "gross_amount",
+          "recorded_at",
+          "source"
+        ],
+        "title": "Decision"
+      },
+      "DecisionIn": {
+        "properties": {
+          "idempotency_key": {
+            "type": "string",
+            "title": "Idempotency Key",
+            "nullable": true
+          },
+          "document_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Document Id"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "APPROVED",
+              "REJECTED",
+              "MANUAL_REVIEW",
+              "DUPLICATE"
+            ],
+            "title": "Outcome"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "pattern": "^[A-Z][A-Z_]*$"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Reason Codes"
+          },
+          "supplier_cui": {
+            "type": "string",
+            "pattern": "^[0-9]{2,10}$",
+            "title": "Supplier Cui",
+            "nullable": true
+          },
+          "invoice_number": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Invoice Number",
+            "nullable": true
+          },
+          "po_number": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Po Number",
+            "nullable": true
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "nullable": true
+          },
+          "net_amount": {
+            "type": "string",
+            "pattern": "^[0-9]{1,13}\\.[0-9]{2}$",
+            "title": "Net Amount",
+            "nullable": true
+          },
+          "gross_amount": {
+            "type": "string",
+            "pattern": "^[0-9]{1,13}\\.[0-9]{2}$",
+            "title": "Gross Amount",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document_id",
+          "outcome",
+          "reason_codes",
+          "supplier_cui",
+          "invoice_number",
+          "po_number",
+          "currency",
+          "net_amount",
+          "gross_amount"
+        ],
+        "title": "DecisionIn",
+        "description": "Every field is required; send `null` where the SPEC says so (e.g. extraction failed)."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InboxItem": {
+        "properties": {
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "received_at": {
+            "type": "string",
+            "title": "Received At"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document_id",
+          "received_at",
+          "content_type",
+          "filename"
+        ],
+        "title": "InboxItem"
+      },
+      "Notification": {
+        "properties": {
+          "notification_id": {
+            "type": "string",
+            "title": "Notification Id"
+          },
+          "document_id": {
+            "type": "string",
+            "title": "Document Id"
+          },
+          "recipient_role": {
+            "type": "string",
+            "enum": [
+              "SUPPLIER",
+              "AP_TEAM",
+              "AP_REVIEWER"
+            ],
+            "title": "Recipient Role"
+          },
+          "recipient": {
+            "type": "string",
+            "title": "Recipient"
+          },
+          "template": {
+            "type": "string",
+            "enum": [
+              "invoice_approved",
+              "invoice_rejected",
+              "invoice_review_required",
+              "duplicate_detected"
+            ],
+            "title": "Template"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reason Codes"
+          },
+          "sent_at": {
+            "type": "string",
+            "title": "Sent At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "notification_id",
+          "document_id",
+          "recipient_role",
+          "recipient",
+          "template",
+          "reason_codes",
+          "sent_at"
+        ],
+        "title": "Notification"
+      },
+      "NotificationIn": {
+        "properties": {
+          "idempotency_key": {
+            "type": "string",
+            "title": "Idempotency Key",
+            "nullable": true
+          },
+          "document_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Document Id"
+          },
+          "recipient_role": {
+            "type": "string",
+            "enum": [
+              "SUPPLIER",
+              "AP_TEAM",
+              "AP_REVIEWER"
+            ],
+            "title": "Recipient Role"
+          },
+          "recipient": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Recipient"
+          },
+          "template": {
+            "type": "string",
+            "enum": [
+              "invoice_approved",
+              "invoice_rejected",
+              "invoice_review_required",
+              "duplicate_detected"
+            ],
+            "title": "Template"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string",
+              "maxLength": 40,
+              "pattern": "^[A-Z][A-Z_]*$"
+            },
+            "type": "array",
+            "maxItems": 25,
+            "title": "Reason Codes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "document_id",
+          "recipient_role",
+          "recipient",
+          "template",
+          "reason_codes"
+        ],
+        "title": "NotificationIn"
+      },
+      "PurchaseOrder": {
+        "properties": {
+          "po_number": {
+            "type": "string",
+            "title": "Po Number"
+          },
+          "supplier_cui": {
+            "type": "string",
+            "title": "Supplier Cui"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "order_date": {
+            "type": "string",
+            "title": "Order Date"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "title": "Status"
+          },
+          "total_amount": {
+            "type": "string",
+            "title": "Total Amount"
+          },
+          "remaining_balance": {
+            "type": "string",
+            "title": "Remaining Balance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "po_number",
+          "supplier_cui",
+          "currency",
+          "order_date",
+          "status",
+          "total_amount",
+          "remaining_balance"
+        ],
+        "title": "PurchaseOrder"
+      },
+      "Supplier": {
+        "properties": {
+          "cui": {
+            "type": "string",
+            "title": "Cui"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "INACTIVE",
+              "BLOCKED"
+            ],
+            "title": "Status"
+          },
+          "iban": {
+            "type": "string",
+            "title": "Iban"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cui",
+          "name",
+          "status",
+          "iban",
+          "email"
+        ],
+        "title": "Supplier"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Report_ReportItem": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Document Id",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "RECORDED",
+              "ALREADY_PROCESSED",
+              "FAILED"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "APPROVED",
+              "REJECTED",
+              "MANUAL_REVIEW",
+              "DUPLICATE"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 25,
+            "title": "Reason Codes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "document_id",
+          "status",
+          "outcome",
+          "reason_codes"
+        ],
+        "title": "ReportItem",
+        "type": "object"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://hub.example.edu/r/{token}",
+      "description": "The BASE_URL of one run; `token` is the part after /r/ in the run's base_url.",
+      "variables": {
+        "token": {
+          "default": "RUN_TOKEN",
+          "description": "The token of your run (it changes with every run)."
+        }
+      }
+    }
+  ]
+}

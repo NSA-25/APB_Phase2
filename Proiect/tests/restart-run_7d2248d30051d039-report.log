@@ -1,0 +1,30 @@
+University runner output, Project C public restart test, 2026-12-16
+Manual mode with --kill-after-writes 5. Private URL omitted and terminal wrapping removed.
+
+The run is paused after 5 committed writes: every request now answers 503 RUN_PAUSED and changes nothing. Stop your automation (as if it had crashed), then press Enter.
+
+The run is resumed with 5 committed writes. Start your automation again on the same BASE_URL (a restart), and press Enter when it has finished to complete the run.
+
+The run has 94 committed writes.
+Run run_7d2248d30051d039  project C  suite public  seed 1  business date 2026-11-16
+TOTAL 12.00 / 12.00  (100.0%)
+
+Category           Score     Max  Scenarios
+rules               8.00    8.00          8
+combined            1.00    1.00          1
+variations          1.00    1.00          1
+robustness          2.00    2.00          2
+
+Scenario  Category           Score     Max  Title
+C-P01     rules               1.00    1.00  The reorder point decides; discontinued items are never ordered
+C-P02     rules               1.00    1.00  Order quantity from pack size, minimum order quantity and price tiers
+C-P03     rules               1.00    1.00  Open purchase orders, the horizon and an order left by an earlier run
+C-P04     rules               1.00    1.00  Only eligible offers compete
+C-P05     rules               1.00    1.00  Cheapest total in RON, then lead time, then on-time rate
+C-P06     rules               1.00    1.00  Price increase review
+C-P07     rules               1.00    1.00  Budget per cost center, consumed in canonical order
+C-P08     rules               1.00    1.00  One purchase order per supplier, lines sorted by sku
+C-P09     variations          1.00    1.00  Missing records, negative positions and offer windows
+C-P10     combined            1.00    1.00  Outcome precedence and the notification matrix
+C-P11     robustness          1.00    1.00  Transient failures are retried without duplicates
+C-P12     robustness          1.00    1.00  A purchase order that cannot be created

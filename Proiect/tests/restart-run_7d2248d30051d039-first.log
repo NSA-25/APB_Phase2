@@ -1,0 +1,545 @@
+[Information] Validating Main.xaml and what it invokes (21 file(s) reachable from the target)...
+[Information] Building for execution...
+[Information] Starting execution...
+[Information] SablonFaza2CS execution started
+[Information] Starting procurement and inventory replenishment
+[Information] run_id=run_7d2248d30051d039 business_date=2026-11-16
+[Information] Loading business data for 30 days in RON
+[Trace] GET /items rows=44
+[Trace] GET /stock rows=43
+[Trace] GET /demand rows=43
+[Trace] GET /suppliers rows=24
+[Trace] GET /cost-centers rows=12
+[Trace] GET /fx-rates rows=6
+[Trace] GET /purchase-orders rows=4
+[Information] C-R11 prior open orders=3 lines through 2026-12-16=3
+[Trace] GET /offers?sku=SKU-202810 rows=5
+[Trace] GET /offers?sku=SKU-202811 rows=3
+[Trace] GET /offers?sku=SKU-202812 rows=2
+[Trace] GET /offers?sku=SKU-372810 rows=1
+[Trace] GET /offers?sku=SKU-372811 rows=1
+[Trace] GET /offers?sku=SKU-372812 rows=1
+[Trace] GET /offers?sku=SKU-412810 rows=1
+[Trace] GET /offers?sku=SKU-412811 rows=1
+[Trace] GET /offers?sku=SKU-412812 rows=1
+[Trace] GET /offers?sku=SKU-412813 rows=1
+[Trace] GET /offers?sku=SKU-421610 rows=1
+[Trace] GET /offers?sku=SKU-421611 rows=1
+[Trace] GET /offers?sku=SKU-421612 rows=1
+[Trace] GET /offers?sku=SKU-421613 rows=1
+[Trace] GET /offers?sku=SKU-450310 rows=1
+[Trace] GET /offers?sku=SKU-450311 rows=1
+[Trace] GET /offers?sku=SKU-450312 rows=1
+[Trace] GET /offers?sku=SKU-450313 rows=1
+[Trace] GET /offers?sku=SKU-450314 rows=1
+[Trace] GET /offers?sku=SKU-473410 rows=1
+[Trace] GET /offers?sku=SKU-473411 rows=1
+[Trace] GET /offers?sku=SKU-473412 rows=1
+[Trace] GET /offers?sku=SKU-473413 rows=1
+[Trace] GET /offers?sku=SKU-486410 rows=3
+[Trace] GET /offers?sku=SKU-486411 rows=2
+[Trace] GET /offers?sku=SKU-486412 rows=2
+[Trace] GET /offers?sku=SKU-500710 rows=1
+[Trace] GET /offers?sku=SKU-500711 rows=1
+[Trace] GET /offers?sku=SKU-500712 rows=3
+[Trace] GET /offers?sku=SKU-500713 rows=0
+[Trace] GET /offers?sku=SKU-596910 rows=1
+[Trace] GET /offers?sku=SKU-596911 rows=1
+[Trace] GET /offers?sku=SKU-596912 rows=1
+[Trace] GET /offers?sku=SKU-596913 rows=1
+[Trace] GET /offers?sku=SKU-838110 rows=1
+[Warning] Reincercare 2/3 dupa status 503 (1 s): GET
+[Trace] GET /offers?sku=SKU-838111 rows=1
+[Trace] GET /offers?sku=SKU-838112 rows=0
+[Trace] GET /offers?sku=SKU-986110 rows=1
+[Trace] GET /offers?sku=SKU-986111 rows=1
+[Trace] GET /offers?sku=SKU-986112 rows=1
+[Trace] GET /offers?sku=SKU-987010 rows=1
+[Trace] GET /offers?sku=SKU-987011 rows=1
+[Information] Loaded items=44 suppliers=24
+[Information] Processing SKU-202810 priority=A
+[Trace] C-R01 SKU-202810 discontinued=False
+[Trace] C-R02 SKU-202810 incoming=0 net=5
+[Information] C-R03 SKU-202810 position=5 reorder=20
+[Trace] C-R04 SKU-202810 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R04 SKU-202810 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R04 SKU-202810 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R04 SKU-202810 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R04 SKU-202810 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R06 SUP-325914 price=1.50 rate=1 total_ron=142.50
+[Trace] C-R05 SKU-202810 lead limit=7 eligible=1
+[Information] C-R07 supplier=SUP-325914 qty=95 price=1.50 RON RON total=142.50
+[Trace] C-R08 SKU-202810 last=none current=1.50 review=False
+[Information] C-R09 CC-8291 spent=142.50 budget=1000000.00
+[Information] Processing SKU-372810 priority=A
+[Trace] C-R01 SKU-372810 discontinued=False
+[Trace] C-R02 SKU-372810 incoming=0 net=0
+[Information] C-R03 SKU-372810 position=0 reorder=2
+[Trace] C-R04 SKU-372810 pack=1 base=40 MOQ=1 quantity=40
+[Trace] C-R06 SUP-967210 price=3.00 rate=1 total_ron=120.00
+[Trace] C-R05 SKU-372810 lead limit=7 eligible=1
+[Information] C-R07 supplier=SUP-967210 qty=40 price=3.00 RON RON total=120.00
+[Trace] C-R08 SKU-372810 last=none current=3.00 review=False
+[Information] C-R09 CC-5574 spent=120.00 budget=1000000.00
+[Information] Processing SKU-412810 priority=A
+[Trace] C-R01 SKU-412810 discontinued=False
+[Trace] C-R02 SKU-412810 incoming=0 net=5
+[Information] C-R03 SKU-412810 position=5 reorder=15
+[Trace] C-R04 SKU-412810 pack=5 base=45 MOQ=1 quantity=45
+[Trace] C-R06 SUP-608710 price=11.60 rate=1 total_ron=522.00
+[Trace] C-R05 SKU-412810 lead limit=7 eligible=1
+[Information] C-R07 supplier=SUP-608710 qty=45 price=11.60 RON RON total=522.00
+[Trace] C-R08 SKU-412810 last=10.00 current=11.60 review=True
+[Information] C-R09 CC-5549 spent=0.00 budget=1000000.00
+[Information] Processing SKU-421612 priority=A
+[Trace] C-R01 SKU-421612 discontinued=False
+[Trace] C-R02 SKU-421612 incoming=0 net=0
+[Information] C-R03 SKU-421612 position=0 reorder=1
+[Trace] C-R04 SKU-421612 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-666310 price=5.00 rate=1 total_ron=500.00
+[Trace] C-R05 SKU-421612 lead limit=7 eligible=1
+[Information] C-R07 supplier=SUP-666310 qty=100 price=5.00 RON RON total=500.00
+[Trace] C-R08 SKU-421612 last=none current=5.00 review=False
+[Information] C-R09 CC-8569 spent=500.00 budget=1000.00
+[Information] Processing SKU-450312 priority=A
+[Trace] C-R01 SKU-450312 discontinued=False
+[Trace] C-R02 SKU-450312 incoming=0 net=8
+[Information] C-R03 SKU-450312 position=8 reorder=10
+[Trace] C-R04 SKU-450312 pack=4 base=52 MOQ=1 quantity=52
+[Trace] C-R06 SUP-886610 price=2.00 rate=1 total_ron=104.00
+[Trace] C-R05 SKU-450312 lead limit=7 eligible=1
+[Information] C-R07 supplier=SUP-886610 qty=52 price=2.00 RON RON total=104.00
+[Trace] C-R08 SKU-450312 last=none current=2.00 review=False
+[Information] C-R09 CC-5500 spent=104.00 budget=1000000.00
+[Information] Processing SKU-596910 priority=A
+[Trace] C-R01 SKU-596910 discontinued=False
+[Trace] C-R02 SKU-596910 incoming=0 net=0
+[Information] C-R03 SKU-596910 position=0 reorder=1
+[Trace] C-R04 SKU-596910 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R05 SKU-596910 lead limit=7 eligible=0
+[Information] Processing SKU-596911 priority=A
+[Trace] C-R01 SKU-596911 discontinued=False
+[Trace] C-R02 SKU-596911 incoming=0 net=0
+[Information] C-R03 SKU-596911 position=0 reorder=1
+[Trace] C-R04 SKU-596911 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-742710 price=6.00 rate=1 total_ron=600.00
+[Trace] C-R05 SKU-596911 lead limit=7 eligible=1
+[Information] C-R07 supplier=SUP-742710 qty=100 price=6.00 RON RON total=600.00
+[Trace] C-R08 SKU-596911 last=5.00 current=6.00 review=True
+[Information] C-R09 CC-2649 spent=0.00 budget=500.00
+[Information] Processing SKU-596914 priority=A
+[Trace] C-R01 SKU-596914 discontinued=True
+[Information] Processing SKU-202811 priority=B
+[Trace] C-R01 SKU-202811 discontinued=False
+[Trace] C-R02 SKU-202811 incoming=0 net=5
+[Information] C-R03 SKU-202811 position=5 reorder=20
+[Trace] C-R04 SKU-202811 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R04 SKU-202811 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R04 SKU-202811 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R05 SKU-202811 lead limit=14 eligible=0
+[Information] Processing SKU-372811 priority=B
+[Trace] C-R01 SKU-372811 discontinued=False
+[Trace] C-R02 SKU-372811 incoming=0 net=0
+[Information] C-R03 SKU-372811 position=0 reorder=2
+[Trace] C-R04 SKU-372811 pack=1 base=40 MOQ=1 quantity=40
+[Trace] C-R06 SUP-967210 price=3.00 rate=1 total_ron=120.00
+[Trace] C-R05 SKU-372811 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-967210 qty=40 price=3.00 RON RON total=120.00
+[Trace] C-R08 SKU-372811 last=none current=3.00 review=False
+[Information] C-R09 CC-5574 spent=240.00 budget=1000000.00
+[Information] Processing SKU-372812 priority=B
+[Trace] C-R01 SKU-372812 discontinued=False
+[Trace] C-R02 SKU-372812 incoming=0 net=0
+[Information] C-R03 SKU-372812 position=0 reorder=2
+[Trace] C-R04 SKU-372812 pack=1 base=40 MOQ=1 quantity=40
+[Trace] C-R06 SUP-967211 price=3.00 rate=1 total_ron=120.00
+[Trace] C-R05 SKU-372812 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-967211 qty=40 price=3.00 RON RON total=120.00
+[Trace] C-R08 SKU-372812 last=none current=3.00 review=False
+[Information] C-R09 CC-5574 spent=360.00 budget=1000000.00
+[Information] Processing SKU-412811 priority=B
+[Trace] C-R01 SKU-412811 discontinued=False
+[Trace] C-R02 SKU-412811 incoming=0 net=5
+[Information] C-R03 SKU-412811 position=5 reorder=15
+[Trace] C-R04 SKU-412811 pack=5 base=45 MOQ=1 quantity=45
+[Trace] C-R06 SUP-608710 price=11.40 rate=1 total_ron=513.00
+[Trace] C-R05 SKU-412811 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-608710 qty=45 price=11.40 RON RON total=513.00
+[Trace] C-R08 SKU-412811 last=10.00 current=11.40 review=False
+[Information] C-R09 CC-5549 spent=513.00 budget=1000000.00
+[Information] Processing SKU-412812 priority=B
+[Trace] C-R01 SKU-412812 discontinued=False
+[Trace] C-R02 SKU-412812 incoming=0 net=5
+[Information] C-R03 SKU-412812 position=5 reorder=15
+[Trace] C-R04 SKU-412812 pack=5 base=45 MOQ=1 quantity=45
+[Trace] C-R06 SUP-608711 price=1.8600 rate=4.9750 total_ron=416.41
+[Trace] C-R05 SKU-412812 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-608711 qty=45 price=1.8600 EUR RON total=416.41
+[Trace] C-R08 SKU-412812 last=8.00 current=9.25350000 review=True
+[Information] C-R09 CC-5549 spent=513.00 budget=1000000.00
+[Information] Processing SKU-421611 priority=B
+[Trace] C-R01 SKU-421611 discontinued=False
+[Trace] C-R02 SKU-421611 incoming=0 net=0
+[Information] C-R03 SKU-421611 position=0 reorder=1
+[Trace] C-R04 SKU-421611 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-666310 price=6.00 rate=1 total_ron=600.00
+[Trace] C-R05 SKU-421611 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-666310 qty=100 price=6.00 RON RON total=600.00
+[Trace] C-R08 SKU-421611 last=none current=6.00 review=False
+[Information] C-R09 CC-8569 spent=500.00 budget=1000.00
+[Information] Processing SKU-421613 priority=B
+[Trace] C-R01 SKU-421613 discontinued=False
+[Trace] C-R02 SKU-421613 incoming=0 net=0
+[Information] C-R03 SKU-421613 position=0 reorder=1
+[Trace] C-R04 SKU-421613 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-666310 price=1.50 rate=1 total_ron=150.00
+[Trace] C-R05 SKU-421613 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-666310 qty=100 price=1.50 RON RON total=150.00
+[Trace] C-R08 SKU-421613 last=none current=1.50 review=False
+[Information] C-R09 CC-8569 spent=650.00 budget=1000.00
+[Information] Processing SKU-450311 priority=B
+[Trace] C-R01 SKU-450311 discontinued=False
+[Trace] C-R02 SKU-450311 incoming=0 net=8
+[Information] C-R03 SKU-450311 position=8 reorder=10
+[Trace] C-R04 SKU-450311 pack=4 base=52 MOQ=1 quantity=52
+[Trace] C-R06 SUP-886610 price=2.00 rate=1 total_ron=104.00
+[Trace] C-R05 SKU-450311 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-886610 qty=52 price=2.00 RON RON total=104.00
+[Trace] C-R08 SKU-450311 last=none current=2.00 review=False
+[Information] C-R09 CC-5500 spent=208.00 budget=1000000.00
+[Information] Processing SKU-450314 priority=B
+[Trace] C-R01 SKU-450314 discontinued=False
+[Trace] C-R02 SKU-450314 incoming=0 net=50
+[Information] C-R03 SKU-450314 position=50 reorder=10
+[Information] Processing SKU-473410 priority=B
+[Trace] C-R01 SKU-473410 discontinued=False
+[Trace] C-R02 SKU-473410 incoming=100 net=10
+[Information] C-R03 SKU-473410 position=110 reorder=48
+[Information] Processing SKU-473411 priority=B
+[Trace] C-R01 SKU-473411 discontinued=False
+[Trace] C-R02 SKU-473411 incoming=0 net=10
+[Information] C-R03 SKU-473411 position=10 reorder=48
+[Trace] C-R04 SKU-473411 pack=10 base=190 MOQ=1 quantity=190
+[Trace] C-R06 SUP-310810 price=5.00 rate=1 total_ron=950.00
+[Trace] C-R05 SKU-473411 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-310810 qty=190 price=5.00 RON RON total=950.00
+[Trace] C-R08 SKU-473411 last=none current=5.00 review=False
+[Information] C-R09 CC-9307 spent=950.00 budget=1000000.00
+[Information] Processing SKU-473412 priority=B
+[Trace] C-R01 SKU-473412 discontinued=False
+[Trace] C-R02 SKU-473412 incoming=30 net=10
+[Information] C-R03 SKU-473412 position=40 reorder=48
+[Trace] C-R04 SKU-473412 pack=10 base=160 MOQ=1 quantity=160
+[Trace] C-R06 SUP-310810 price=5.00 rate=1 total_ron=800.00
+[Trace] C-R05 SKU-473412 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-310810 qty=160 price=5.00 RON RON total=800.00
+[Trace] C-R08 SKU-473412 last=none current=5.00 review=False
+[Information] C-R09 CC-9307 spent=1750.00 budget=1000000.00
+[Information] Processing SKU-473413 priority=B
+[Trace] C-R01 SKU-473413 discontinued=False
+[Trace] C-R02 SKU-473413 incoming=150 net=10
+[Information] C-R03 SKU-473413 position=160 reorder=48
+[Information] Processing SKU-486410 priority=B
+[Trace] C-R01 SKU-486410 discontinued=False
+[Trace] C-R02 SKU-486410 incoming=0 net=20
+[Information] C-R03 SKU-486410 position=20 reorder=37
+[Trace] C-R04 SKU-486410 pack=10 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-752610 price=10.00 rate=1 total_ron=1000.00
+[Trace] C-R04 SKU-486410 pack=10 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-752611 price=2.0000 rate=4.9750 total_ron=995.00
+[Trace] C-R04 SKU-486410 pack=10 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-752612 price=9.96 rate=1 total_ron=996.00
+[Trace] C-R05 SKU-486410 lead limit=14 eligible=3
+[Information] C-R07 supplier=SUP-752611 qty=100 price=2.0000 EUR RON total=995.00
+[Trace] C-R08 SKU-486410 last=none current=9.95000000 review=False
+[Information] C-R09 CC-2172 spent=995.00 budget=1000000.00
+[Information] Processing SKU-486411 priority=B
+[Trace] C-R01 SKU-486411 discontinued=False
+[Trace] C-R02 SKU-486411 incoming=0 net=20
+[Information] C-R03 SKU-486411 position=20 reorder=37
+[Trace] C-R04 SKU-486411 pack=10 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-752610 price=10.00 rate=1 total_ron=1000.00
+[Trace] C-R04 SKU-486411 pack=10 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-752612 price=10.00 rate=1 total_ron=1000.00
+[Trace] C-R05 SKU-486411 lead limit=14 eligible=2
+[Information] C-R07 supplier=SUP-752612 qty=100 price=10.00 RON RON total=1000.00
+[Trace] C-R08 SKU-486411 last=none current=10.00 review=False
+[Information] C-R09 CC-2172 spent=1995.00 budget=1000000.00
+[Information] Processing SKU-486412 priority=B
+[Trace] C-R01 SKU-486412 discontinued=False
+[Trace] C-R02 SKU-486412 incoming=0 net=20
+[Information] C-R03 SKU-486412 position=20 reorder=37
+[Trace] C-R04 SKU-486412 pack=10 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-752610 price=10.00 rate=1 total_ron=1000.00
+[Trace] C-R04 SKU-486412 pack=10 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-752612 price=10.00 rate=1 total_ron=1000.00
+[Trace] C-R05 SKU-486412 lead limit=14 eligible=2
+[Information] C-R07 supplier=SUP-752612 qty=100 price=10.00 RON RON total=1000.00
+[Trace] C-R08 SKU-486412 last=none current=10.00 review=False
+[Information] C-R09 CC-2172 spent=2995.00 budget=1000000.00
+[Information] Processing SKU-500710 priority=B
+[Trace] C-R01 SKU-500710 discontinued=False
+[Trace] C-R02 SKU-500710 incoming=0 net=0
+[Information] C-R03 SKU-500710 position=0 reorder=10
+[Trace] C-R04 SKU-500710 pack=1 base=30 MOQ=1 quantity=30
+[Trace] C-R06 SUP-467510 price=4.5 rate=1 total_ron=135.00
+[Trace] C-R05 SKU-500710 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-467510 qty=30 price=4.5 RON RON total=135.00
+[Trace] C-R08 SKU-500710 last=none current=4.5 review=False
+[Information] C-R09 CC-7313 spent=135.00 budget=1000000.00
+[Information] Processing SKU-500711 priority=B
+[Trace] C-R01 SKU-500711 discontinued=False
+[Trace] C-R02 SKU-500711 incoming=0 net=3
+[Information] C-R03 SKU-500711 position=3 reorder=5
+[Trace] C-R04 SKU-500711 pack=1 base=17 MOQ=1 quantity=17
+[Trace] C-R06 SUP-467510 price=2.25 rate=1 total_ron=38.25
+[Trace] C-R05 SKU-500711 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-467510 qty=17 price=2.25 RON RON total=38.25
+[Trace] C-R08 SKU-500711 last=none current=2.25 review=False
+[Information] C-R09 CC-7313 spent=173.25 budget=1000000.00
+[Information] Processing SKU-500712 priority=B
+[Trace] C-R01 SKU-500712 discontinued=False
+[Trace] C-R02 SKU-500712 incoming=0 net=-6
+[Information] C-R03 SKU-500712 position=-6 reorder=2
+[Trace] C-R04 SKU-500712 pack=1 base=26 MOQ=1 quantity=26
+[Trace] C-R06 SUP-467510 price=1.50 rate=1 total_ron=39.00
+[Trace] C-R04 SKU-500712 pack=1 base=26 MOQ=1 quantity=26
+[Trace] C-R04 SKU-500712 pack=1 base=26 MOQ=1 quantity=26
+[Trace] C-R06 SUP-467511 price=1.40 rate=1 total_ron=36.40
+[Trace] C-R05 SKU-500712 lead limit=14 eligible=2
+[Information] C-R07 supplier=SUP-467511 qty=26 price=1.40 RON RON total=36.40
+[Trace] C-R08 SKU-500712 last=none current=1.40 review=False
+[Information] C-R09 CC-7313 spent=209.65 budget=1000000.00
+[Information] Processing SKU-500713 priority=B
+[Trace] C-R01 SKU-500713 discontinued=False
+[Trace] C-R02 SKU-500713 incoming=0 net=0
+[Information] C-R03 SKU-500713 position=0 reorder=1
+[Trace] C-R05 SKU-500713 lead limit=14 eligible=0
+[Information] Processing SKU-596912 priority=B
+[Trace] C-R01 SKU-596912 discontinued=False
+[Trace] C-R02 SKU-596912 incoming=0 net=0
+[Information] C-R03 SKU-596912 position=0 reorder=1
+[Trace] C-R04 SKU-596912 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-742710 price=4.00 rate=1 total_ron=400.00
+[Trace] C-R05 SKU-596912 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-742710 qty=100 price=4.00 RON RON total=400.00
+[Trace] C-R08 SKU-596912 last=4.00 current=4.00 review=False
+[Information] C-R09 CC-2649 spent=400.00 budget=500.00
+[Information] Processing SKU-838110 priority=B
+[Trace] C-R01 SKU-838110 discontinued=False
+[Trace] C-R02 SKU-838110 incoming=0 net=0
+[Information] C-R03 SKU-838110 position=0 reorder=2
+[Trace] C-R04 SKU-838110 pack=1 base=60 MOQ=1 quantity=60
+[Trace] C-R06 SUP-153610 price=2.00 rate=1 total_ron=120.00
+[Trace] C-R05 SKU-838110 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-153610 qty=60 price=2.00 RON RON total=120.00
+[Trace] C-R08 SKU-838110 last=none current=2.00 review=False
+[Information] C-R09 CC-3141 spent=120.00 budget=1000000.00
+[Information] Processing SKU-838111 priority=B
+[Trace] C-R01 SKU-838111 discontinued=False
+[Trace] C-R02 SKU-838111 incoming=0 net=0
+[Information] C-R03 SKU-838111 position=0 reorder=2
+[Trace] C-R04 SKU-838111 pack=1 base=60 MOQ=1 quantity=60
+[Trace] C-R06 SUP-153610 price=2.00 rate=1 total_ron=120.00
+[Trace] C-R05 SKU-838111 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-153610 qty=60 price=2.00 RON RON total=120.00
+[Trace] C-R08 SKU-838111 last=none current=2.00 review=False
+[Information] C-R09 CC-3141 spent=240.00 budget=1000000.00
+[Information] Processing SKU-838112 priority=B
+[Trace] C-R01 SKU-838112 discontinued=False
+[Trace] C-R02 SKU-838112 incoming=0 net=0
+[Information] C-R03 SKU-838112 position=0 reorder=2
+[Trace] C-R05 SKU-838112 lead limit=14 eligible=0
+[Information] Processing SKU-986110 priority=B
+[Trace] C-R01 SKU-986110 discontinued=False
+[Trace] C-R02 SKU-986110 incoming=0 net=15
+[Information] C-R03 SKU-986110 position=15 reorder=20
+[Trace] C-R04 SKU-986110 pack=12 base=48 MOQ=100 quantity=108
+[Trace] C-R06 SUP-587310 price=1.80 rate=1 total_ron=194.40
+[Trace] C-R05 SKU-986110 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-587310 qty=108 price=1.80 RON RON total=194.40
+[Trace] C-R08 SKU-986110 last=none current=1.80 review=False
+[Information] C-R09 CC-9162 spent=194.40 budget=1000000.00
+[Information] Processing SKU-986111 priority=B
+[Trace] C-R01 SKU-986111 discontinued=False
+[Trace] C-R02 SKU-986111 incoming=0 net=10
+[Information] C-R03 SKU-986111 position=10 reorder=20
+[Trace] C-R04 SKU-986111 pack=25 base=100 MOQ=30 quantity=100
+[Trace] C-R06 SUP-587310 price=2.75 rate=1 total_ron=275.00
+[Trace] C-R05 SKU-986111 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-587310 qty=100 price=2.75 RON RON total=275.00
+[Trace] C-R08 SKU-986111 last=none current=2.75 review=False
+[Information] C-R09 CC-9162 spent=469.40 budget=1000000.00
+[Information] Processing SKU-986112 priority=B
+[Trace] C-R01 SKU-986112 discontinued=False
+[Trace] C-R02 SKU-986112 incoming=0 net=4
+[Information] C-R03 SKU-986112 position=4 reorder=10
+[Trace] C-R04 SKU-986112 pack=1 base=36 MOQ=1 quantity=36
+[Trace] C-R06 SUP-587311 price=1.2345 rate=1 total_ron=44.44
+[Trace] C-R05 SKU-986112 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-587311 qty=36 price=1.2345 RON RON total=44.44
+[Trace] C-R08 SKU-986112 last=none current=1.2345 review=False
+[Information] C-R09 CC-9162 spent=513.84 budget=1000000.00
+[Information] Processing SKU-987010 priority=B
+[Trace] C-R01 SKU-987010 discontinued=False
+[Trace] C-R02 SKU-987010 incoming=0 net=25
+[Information] C-R03 SKU-987010 position=25 reorder=48
+[Trace] C-R04 SKU-987010 pack=10 base=180 MOQ=1 quantity=180
+[Trace] C-R06 SUP-862010 price=5.00 rate=1 total_ron=900.00
+[Trace] C-R05 SKU-987010 lead limit=14 eligible=1
+[Information] C-R07 supplier=SUP-862010 qty=180 price=5.00 RON RON total=900.00
+[Trace] C-R08 SKU-987010 last=none current=5.00 review=False
+[Information] C-R09 CC-5898 spent=900.00 budget=1000000.00
+[Information] Processing SKU-987011 priority=B
+[Trace] C-R01 SKU-987011 discontinued=False
+[Trace] C-R02 SKU-987011 incoming=0 net=110
+[Information] C-R03 SKU-987011 position=110 reorder=48
+[Information] Processing SKU-987012 priority=B
+[Trace] C-R01 SKU-987012 discontinued=True
+[Information] Processing SKU-202812 priority=C
+[Trace] C-R01 SKU-202812 discontinued=False
+[Trace] C-R02 SKU-202812 incoming=0 net=5
+[Information] C-R03 SKU-202812 position=5 reorder=20
+[Trace] C-R04 SKU-202812 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R04 SKU-202812 pack=5 base=95 MOQ=1 quantity=95
+[Trace] C-R06 SUP-325912 price=1.00 rate=1 total_ron=95.00
+[Trace] C-R05 SKU-202812 lead limit=30 eligible=1
+[Information] C-R07 supplier=SUP-325912 qty=95 price=1.00 RON RON total=95.00
+[Trace] C-R08 SKU-202812 last=none current=1.00 review=False
+[Information] C-R09 CC-8291 spent=237.50 budget=1000000.00
+[Information] Processing SKU-412813 priority=C
+[Trace] C-R01 SKU-412813 discontinued=False
+[Trace] C-R02 SKU-412813 incoming=0 net=5
+[Information] C-R03 SKU-412813 position=5 reorder=15
+[Trace] C-R04 SKU-412813 pack=5 base=45 MOQ=1 quantity=45
+[Trace] C-R06 SUP-608710 price=99.00 rate=1 total_ron=4455.00
+[Trace] C-R05 SKU-412813 lead limit=30 eligible=1
+[Information] C-R07 supplier=SUP-608710 qty=45 price=99.00 RON RON total=4455.00
+[Trace] C-R08 SKU-412813 last=none current=99.00 review=False
+[Information] C-R09 CC-5549 spent=4968.00 budget=1000000.00
+[Information] Processing SKU-421610 priority=C
+[Trace] C-R01 SKU-421610 discontinued=False
+[Trace] C-R02 SKU-421610 incoming=0 net=0
+[Information] C-R03 SKU-421610 position=0 reorder=1
+[Trace] C-R04 SKU-421610 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-666310 price=3.00 rate=1 total_ron=300.00
+[Trace] C-R05 SKU-421610 lead limit=30 eligible=1
+[Information] C-R07 supplier=SUP-666310 qty=100 price=3.00 RON RON total=300.00
+[Trace] C-R08 SKU-421610 last=none current=3.00 review=False
+[Information] C-R09 CC-8569 spent=950.00 budget=1000.00
+[Information] Processing SKU-450310 priority=C
+[Trace] C-R01 SKU-450310 discontinued=False
+[Trace] C-R02 SKU-450310 incoming=0 net=8
+[Information] C-R03 SKU-450310 position=8 reorder=10
+[Trace] C-R04 SKU-450310 pack=4 base=52 MOQ=1 quantity=52
+[Trace] C-R06 SUP-886610 price=2.00 rate=1 total_ron=104.00
+[Trace] C-R05 SKU-450310 lead limit=30 eligible=1
+[Information] C-R07 supplier=SUP-886610 qty=52 price=2.00 RON RON total=104.00
+[Trace] C-R08 SKU-450310 last=none current=2.00 review=False
+[Information] C-R09 CC-5500 spent=312.00 budget=1000000.00
+[Information] Processing SKU-450313 priority=C
+[Trace] C-R01 SKU-450313 discontinued=False
+[Trace] C-R02 SKU-450313 incoming=0 net=8
+[Information] C-R03 SKU-450313 position=8 reorder=10
+[Trace] C-R04 SKU-450313 pack=4 base=52 MOQ=1 quantity=52
+[Trace] C-R06 SUP-886611 price=3.00 rate=1 total_ron=156.00
+[Trace] C-R05 SKU-450313 lead limit=30 eligible=1
+[Information] C-R07 supplier=SUP-886611 qty=52 price=3.00 RON RON total=156.00
+[Trace] C-R08 SKU-450313 last=none current=3.00 review=False
+[Information] C-R09 CC-5500 spent=468.00 budget=1000000.00
+[Information] Processing SKU-596913 priority=C
+[Trace] C-R01 SKU-596913 discontinued=False
+[Trace] C-R02 SKU-596913 incoming=0 net=0
+[Information] C-R03 SKU-596913 position=0 reorder=1
+[Trace] C-R04 SKU-596913 pack=1 base=100 MOQ=1 quantity=100
+[Trace] C-R06 SUP-742710 price=1.50 rate=1 total_ron=150.00
+[Trace] C-R05 SKU-596913 lead limit=30 eligible=1
+[Information] C-R07 supplier=SUP-742710 qty=100 price=1.50 RON RON total=150.00
+[Trace] C-R08 SKU-596913 last=none current=1.50 review=False
+[Information] C-R09 CC-2649 spent=400.00 budget=500.00
+[Warning] Reincercare 2/3 dupa status 503 (1 s): POST SUP-153610:po
+[Information] C-R10 SUP-153610 po_number=PO-261116-002 lines=2
+[Information] C-R10 SUP-310810 po_number=PO-261116-003 lines=2
+[Information] C-R10 SUP-325912 po_number=PO-261116-004 lines=1
+[Information] C-R10 SUP-325914 po_number=PO-261116-005 lines=1
+[Information] C-R10 SUP-467510 po_number=PO-261116-006 lines=2
+[Error] Rularea e in pauza: robotul se opreste: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+in HubRequest.xaml
+    at Throw "Rularea e in pauza: robotul se opreste"
+    at Sequence "Then"
+    at If "RUN_PAUSED?"
+    at Sequence "Then"
+    at If "500, 502, 503, 504 sau fara raspuns?"
+    at Sequence "Else"
+    at If "429?"
+    at Sequence "Body"
+    at InterruptibleWhile "Pana la un raspuns final"
+    at Sequence "HubRequest: un apel cu politica de reincercare"
+    at HubRequest "HubRequest"
+
+--- .NET stack trace ---
+System.Exception
+   at System.Activities.Statements.Throw.Execute(CodeActivityContext context)
+   at System.Activities.CodeActivity.InternalExecute(ActivityInstance instance, ActivityExecutor executor, BookmarkManager bookmarkManager)
+   at System.Activities.Runtime.ActivityExecutor.ExecuteActivityWorkItem.ExecuteBody(ActivityExecutor executor, BookmarkManager bookmarkManager, Location resultLocation)
+[Error] POST stable body and key through HubRequest: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+in Workflows\SubmitWrite.xaml
+    at InvokeWorkflowFile "POST stable body and key through HubRequest"
+    at Sequence "Submit one idempotent write"
+    at SubmitWrite "SubmitWrite"
+
+--- .NET stack trace ---
+System.Exception
+   at System.Activities.Statements.Throw.Execute(CodeActivityContext context)
+   at System.Activities.CodeActivity.InternalExecute(ActivityInstance instance, ActivityExecutor executor, BookmarkManager bookmarkManager)
+   at System.Activities.Runtime.ActivityExecutor.ExecuteActivityWorkItem.ExecuteBody(ActivityExecutor executor, BookmarkManager bookmarkManager, Location resultLocation)
+--- End of stack trace from previous location ---
+   at UiPath.Executor.Core.Runners.BaseRunner.EndExecute(IAsyncResult result) in D:\a\1\s\Robot\UiPath.Executor.Core\Runners\BaseRunner.cs:line 56
+   at UiPath.Executor.Core.Runners.WorkflowInProcessRunner.EndExecute(IAsyncResult result) in D:\a\1\s\Robot\UiPath.Executor.Core\Runners\WorkflowInProcessRunner.cs:line 127
+   at UiPath.Core.Activities.ExecutorInvokeActivity.EndExecute(NativeActivityContext context, IAsyncResult result)
+   at UiPath.Core.Activities.AsyncNativeActivity.BookmarkResumptionCallback(NativeActivityContext context, Bookmark bookmark, Object value)
+   at System.Activities.Runtime.BookmarkCallbackWrapper.Invoke(NativeActivityContext context, Bookmark bookmark, Object value)
+   at System.Activities.Runtime.BookmarkWorkItem.Execute(ActivityExecutor executor, BookmarkManager bookmarkManager)
+[Error] Create or replay the supplier order: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+in Rules\C_R10_CreatePurchaseOrders.xaml
+    at InvokeWorkflowFile "Create or replay the supplier order"
+    at Sequence "Body"
+    at ForEach`1 "Visit each approved supplier once"
+    at Sequence "C-R10 • One purchase order per supplier"
+    at C_R10_CreatePurchaseOrders "C_R10_CreatePurchaseOrders"
+
+--- .NET stack trace ---
+System.Exception
+   at UiPath.Core.Activities.ForEachBase`1.OnExecutionFaulted(NativeActivityFaultContext faultContext, Exception propagatedException, ActivityInstance propagatedFrom)
+   at System.Activities.Runtime.FaultCallbackWrapper.FaultWorkItem.Execute(ActivityExecutor executor, BookmarkManager bookmarkManager)
+[Error] Create supplier orders and finalize decisions: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.
+in Main.xaml
+    at InvokeWorkflowFile "Create supplier orders and finalize decisions"
+    at Sequence "Main"
+    at Main "Main"
+
+--- .NET stack trace ---
+System.Exception
+   at UiPath.Core.Activities.ForEachBase`1.OnExecutionFaulted(NativeActivityFaultContext faultContext, Exception propagatedException, ActivityInstance propagatedFrom)
+   at System.Activities.Runtime.FaultCallbackWrapper.FaultWorkItem.Execute(ActivityExecutor executor, BookmarkManager bookmarkManager)
+--- End of stack trace from previous location ---
+   at UiPath.Executor.Core.Runners.BaseRunner.EndExecute(IAsyncResult result) in D:\a\1\s\Robot\UiPath.Executor.Core\Runners\BaseRunner.cs:line 56
+   at UiPath.Executor.Core.Runners.WorkflowInProcessRunner.EndExecute(IAsyncResult result) in D:\a\1\s\Robot\UiPath.Executor.Core\Runners\WorkflowInProcessRunner.cs:line 127
+   at UiPath.Core.Activities.ExecutorInvokeActivity.EndExecute(NativeActivityContext context, IAsyncResult result)
+   at UiPath.Core.Activities.AsyncNativeActivity.BookmarkResumptionCallback(NativeActivityContext context, Bookmark bookmark, Object value)
+   at System.Activities.Runtime.BookmarkCallbackWrapper.Invoke(NativeActivityContext context, Bookmark bookmark, Object value)
+   at System.Activities.Runtime.BookmarkWorkItem.Execute(ActivityExecutor executor, BookmarkManager bookmarkManager)
+[Information] SablonFaza2CS execution ended in: 00:00:19
+{
+  "Result": "Failure",
+  "ErrorCode": "unknown_error",
+  "Message": "{\"output\":\"{}\",\"hasErrors\":true,\"errorMessage\":\"Source: Rularea e in pauza: robotul se opreste\\r\\nMessage: RUN_PAUSED: runner-ul a oprit rularea pentru testul de repornire; robotul se opreste si va fi pornit din nou.\\r\\nException Type: System.Exception\\r\\nin HubRequest.xaml\\r\\n    at Throw \\\"Rularea e in pauza: robotul se opreste\\\"\\r\\n    at Sequence \\\"Then\\\"\\r\\n    at If \\\"RUN_PAUSED?\\\"\\r\\n    at Sequence \\\"Then\\\"\\r\\n    at If \\\"500, 502, 503, 504 sau fara raspuns?\\\"\\r\\n    at Sequence \\\"Else\\\"\\r\\n    at If \\\"429?\\\"\\r\\n    at Sequence \\\"Body\\\"\\r\\n    at InterruptibleWhile \\\"Pana la un raspuns final\\\"\\r\\n    at Sequence \\\"HubRequest: un apel cu politica de reincercare\\\"\\r\\n    at HubRequest \\\"HubRequest\\\"\\r\\n--- End of workflow stack trace from previous location ---\\r\\nin Workflows\\\\SubmitWrite.xaml\\r\\n    at InvokeWorkflowFile \\\"POST stable body and key through HubRequest\\\"\\r\\n    at Sequence \\\"Submit one idempotent write\\\"\\r\\n    at SubmitWrite \\\"SubmitWrite\\\"\\r\\n--- End of workflow stack trace from previous location ---\\r\\nin Rules\\\\C_R10_CreatePurchaseOrders.xaml\\r\\n    at InvokeWorkflowFile \\\"Create or replay the supplier order\\\"\\r\\n    at Sequence \\\"Body\\\"\\r\\n    at ForEach`1 \\\"Visit each approved supplier once\\\"\\r\\n    at Sequence \\\"C-R10 \u2022 One purchase order per supplier\\\"\\r\\n    at C_R10_CreatePurchaseOrders \\\"C_R10_CreatePurchaseOrders\\\"\\r\\n--- End of workflow stack trace from previous location ---\\r\\nin Main.xaml\\r\\n    at InvokeWorkflowFile \\\"Create supplier orders and finalize decisions\\\"\\r\\n    at Sequence \\\"Main\\\"\\r\\n    at Main \\\"Main\\\"\\r\\n\\r\\n   at UiPath.Core.Activities.ForEachBase`1.OnExecutionFaulted(NativeActivityFaultContext faultContext, Exception propagatedException, ActivityInstance propagatedFrom)\\r\\n   at System.Activities.Runtime.FaultCallbackWrapper.FaultWorkItem.Execute(ActivityExecutor executor, BookmarkManager bookmarkManager)\\r\\n--- End of stack trace from previous location ---\\r\\n   at UiPath.Executor.Core.Runners.BaseRunner.EndExecute(IAsyncResult result) in D:\\\\a\\\\1\\\\s\\\\Robot\\\\UiPath.Executor.Core\\\\Runners\\\\BaseRunner.cs:line 56\\r\\n   at UiPath.Executor.Core.Runners.WorkflowInProcessRunner.EndExecute(IAsyncResult result) in D:\\\\a\\\\1\\\\s\\\\Robot\\\\UiPath.Executor.Core\\\\Runners\\\\WorkflowInProcessRunner.cs:line 127\\r\\n   at UiPath.Core.Activities.ExecutorInvokeActivity.EndExecute(NativeActivityContext context, IAsyncResult result)\\r\\n   at UiPath.Core.Activities.AsyncNativeActivity.BookmarkResumptionCallback(NativeActivityContext context, Bookmark bookmark, Object value)\\r\\n   at System.Activities.Runtime.BookmarkCallbackWrapper.Invoke(NativeActivityContext context, Bookmark bookmark, Object value)\\r\\n   at System.Activities.Runtime.BookmarkWorkItem.Execute(ActivityExecutor executor, BookmarkManager bookmarkManager)\",\"profiling\":null,\"debugState\":null,\"debugDetails\":null,\"errorScope\":null,\"robotRefusal\":null}",
+  "Instructions": "If this is not the expected result check command arguments.",
+  "Retry": "RetryWillNotFix",
+  "Context": {
+    "Session": {
+      "Organization": "andronikos",
+      "Tenant": "DefaultTenant"
+    }
+  }
+}

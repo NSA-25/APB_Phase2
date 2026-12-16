@@ -1,0 +1,48 @@
+<Activity x:Class="C_R13_RegisterDecisions"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_BaseUrl" Type="InArgument(x:String)"/>
+  <x:Property Name="in_Decisions" Type="InArgument(jn:JObject)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R13 -->
+ <Sequence DisplayName="C-R13 • Register final decisions" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <ui:ForEach x:TypeArguments="jn:JToken" DisplayName="Register each SKU exactly once" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+   <ui:ForEach.Values><InArgument x:TypeArguments="sc:IEnumerable"><CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_Decisions.Properties().Select(p =&gt; p.Value).ToArray()</CSharpValue></InArgument></ui:ForEach.Values>
+   <ui:ForEach.Body><ActivityAction x:TypeArguments="jn:JToken">
+    <ActivityAction.Argument><DelegateInArgument x:TypeArguments="jn:JToken" Name="row"/></ActivityAction.Argument>
+    <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+     <Sequence.Variables><Variable Name="receipt" x:TypeArguments="x:String"/></Sequence.Variables>
+     <ui:InvokeWorkflowFile DisplayName="Save the final decision with its original key" WorkflowFileName="Workflows\SubmitWrite.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+      <ui:InvokeWorkflowFile.Arguments>
+       <InArgument x:TypeArguments="x:String" x:Key="in_Path">replenishment-decisions</InArgument>
+       <InArgument x:TypeArguments="x:String" x:Key="in_BaseUrl"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">in_BaseUrl</CSharpValue></InArgument>
+       <InArgument x:TypeArguments="x:String" x:Key="in_Key"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">(string)row["sku"] + ":decision"</CSharpValue></InArgument>
+       <InArgument x:TypeArguments="jn:JObject" x:Key="in_Payload"><CSharpValue x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">(JObject)row</CSharpValue></InArgument>
+       <OutArgument x:TypeArguments="x:String" x:Key="out_Receipt"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">receipt</CSharpReference></OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+     </ui:InvokeWorkflowFile>
+     <ui:LogMessage Level="Info" DisplayName="Log final status and reasons" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">"C-R13 " + receipt + " " + (string)row["outcome"] + " " + row["reason_codes"].ToString(Formatting.None) + " PO=" + (string)row["po_number"]</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+    </Sequence>
+   </ActivityAction></ui:ForEach.Body>
+  </ui:ForEach>
+ </Sequence>
+</Activity>

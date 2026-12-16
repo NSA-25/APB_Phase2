@@ -1,0 +1,41 @@
+<Activity x:Class="C_R11_ExistingOrders"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_Orders" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_RunId" Type="InArgument(x:String)"/>
+  <x:Property Name="in_Cutoff" Type="InArgument(s:DateTime)"/>
+  <x:Property Name="out_Lines" Type="OutArgument(jn:JArray)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R11 -->
+ <Sequence DisplayName="C-R11 • Outstanding lines from previous runs" sap2010:WorkflowViewState.IdRef="Sequence_1" sap2010:Annotation.AnnotationText="A null run ID counts. Never identify replayed orders by date or PO number.">
+  <Sequence.Variables><Variable Name="prior" x:TypeArguments="jn:JArray"/></Sequence.Variables>
+  <Assign DisplayName="Exclude closed orders and the current run" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">prior</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">new JArray(in_Orders.Where(o =&gt; (string)o["status"] == "OPEN" &amp;&amp; (string)o["run_id"] != in_RunId))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Include overdue deliveries and the final horizon day" sap2010:WorkflowViewState.IdRef="Assign_2">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">out_Lines</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">new JArray(prior.SelectMany(o =&gt; o["lines"].Children()).Where(l =&gt; DateTime.ParseExact((string)l["eta"], "yyyy-MM-dd", CultureInfo.InvariantCulture) &lt;= in_Cutoff))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:LogMessage Level="Info" DisplayName="Log the delivery horizon and line count" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">"C-R11 prior open orders=" + prior.Count + " lines through " + in_Cutoff.ToString("yyyy-MM-dd",CultureInfo.InvariantCulture) + "=" + out_Lines.Count</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+ </Sequence>
+</Activity>

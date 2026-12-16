@@ -1,0 +1,45 @@
+<Activity x:Class="C_R03_ReorderPoint"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_Item" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_Demand" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_Position" Type="InArgument(x:Int64)"/>
+  <x:Property Name="out_Decision" Type="OutArgument(jn:JObject)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R03 -->
+ <Sequence DisplayName="C-R03 • Reorder point" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence.Variables><Variable Name="daily" x:TypeArguments="x:Decimal"/><Variable Name="point" x:TypeArguments="x:Decimal"/></Sequence.Variables>
+  <Assign DisplayName="Read exact demand or zero when absent" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">daily</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_Demand.Where(d =&gt; (string)d["sku"] == (string)in_Item["sku"]).Select(d =&gt; decimal.Parse((string)d["avg_daily_demand"],CultureInfo.InvariantCulture)).SingleOrDefault()</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Round lead-time demand up and add safety stock" sap2010:WorkflowViewState.IdRef="Assign_2">
+   <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">point</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">Math.Ceiling(daily * (int)in_Item["reference_lead_time_days"]) + (long)in_Item["safety_stock"]</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:LogMessage Level="Info" DisplayName="Log inventory comparison" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">"C-R03 " + (string)in_Item["sku"] + " position=" + in_Position + " reorder=" + point</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+  <Assign DisplayName="Stop only above the reorder point" sap2010:WorkflowViewState.IdRef="Assign_3">
+   <Assign.To><OutArgument x:TypeArguments="jn:JObject"><CSharpReference x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">out_Decision</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JObject"><CSharpValue x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_Position &gt; point ? new JObject(new JProperty("sku",in_Item["sku"]), new JProperty("outcome","NO_ACTION"), new JProperty("reason_codes",new JArray("ABOVE_REORDER_POINT")), new JProperty("po_number",JValue.CreateNull())) : null</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+ </Sequence>
+</Activity>

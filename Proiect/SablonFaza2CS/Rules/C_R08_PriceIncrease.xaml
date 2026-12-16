@@ -1,0 +1,41 @@
+<Activity x:Class="C_R08_PriceIncrease"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_Item" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_UnitRon" Type="InArgument(x:Decimal)"/>
+  <x:Property Name="in_Percent" Type="InArgument(x:Decimal)"/>
+  <x:Property Name="out_Increase" Type="OutArgument(x:Boolean)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R08 -->
+ <Sequence DisplayName="C-R08 • Check unrounded price" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence.Variables><Variable Name="lastPrice" x:TypeArguments="x:String"/></Sequence.Variables>
+  <Assign DisplayName="Read optional purchase history" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">lastPrice</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">(string)in_Item["last_purchase_price_ron"]</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Accept equality at the configured threshold" sap2010:WorkflowViewState.IdRef="Assign_2">
+   <Assign.To><OutArgument x:TypeArguments="x:Boolean"><CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">out_Increase</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">lastPrice != null &amp;&amp; in_UnitRon &gt; decimal.Parse(lastPrice,CultureInfo.InvariantCulture) * (1m + in_Percent / 100m)</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:LogMessage Level="Trace" DisplayName="Trace price review flag" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">"C-R08 " + (string)in_Item["sku"] + " last=" + (lastPrice ?? "none") + " current=" + in_UnitRon.ToString(CultureInfo.InvariantCulture) + " review=" + out_Increase</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+ </Sequence>
+</Activity>

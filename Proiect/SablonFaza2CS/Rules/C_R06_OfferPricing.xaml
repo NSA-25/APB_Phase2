@@ -1,0 +1,58 @@
+<Activity x:Class="C_R06_OfferPricing"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_Offer" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_Quantity" Type="InArgument(x:Int64)"/>
+  <x:Property Name="in_Day" Type="InArgument(s:DateTime)"/>
+  <x:Property Name="in_Rates" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="in_Supplier" Type="InArgument(jn:JToken)"/>
+  <x:Property Name="out_Quote" Type="OutArgument(jn:JObject)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R06 -->
+ <Sequence DisplayName="C-R06 • Price an eligible offer" sap2010:WorkflowViewState.IdRef="Sequence_1" sap2010:Annotation.AnnotationText="Only total_cost_ron is rounded. Keep the original unit price string and exact RON unit value separately.">
+  <Sequence.Variables>
+   <Variable Name="price" x:TypeArguments="x:String"/><Variable Name="rate" x:TypeArguments="x:Decimal"/>
+   <Variable Name="unitRon" x:TypeArguments="x:Decimal"/><Variable Name="total" x:TypeArguments="x:Decimal"/>
+  </Sequence.Variables>
+  <Assign DisplayName="Choose the highest applicable quantity tier" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">price</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">(string)in_Offer["price_tiers"].Where(t =&gt; (long)t["min_qty"] &lt;= in_Quantity).OrderByDescending(t =&gt; (long)t["min_qty"]).First()["unit_price"]</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Use parity or the most recent EUR rate through the business date" sap2010:WorkflowViewState.IdRef="Assign_2">
+   <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">rate</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">(string)in_Offer["currency"] == "RON" ? 1m : decimal.Parse((string)in_Rates.Where(r =&gt; (string)r["currency"] == "EUR" &amp;&amp; DateTime.ParseExact((string)r["date"], "yyyy-MM-dd", CultureInfo.InvariantCulture) &lt;= in_Day).OrderByDescending(r =&gt; (string)r["date"], StringComparer.Ordinal).First()["rate_ron"],CultureInfo.InvariantCulture)</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Convert the exact unit price" sap2010:WorkflowViewState.IdRef="Assign_3">
+   <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">unitRon</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">decimal.Parse(price,CultureInfo.InvariantCulture) * rate</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Round the final line total half up" sap2010:WorkflowViewState.IdRef="Assign_4">
+   <Assign.To><OutArgument x:TypeArguments="x:Decimal"><CSharpReference x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">total</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="x:Decimal"><CSharpValue x:TypeArguments="x:Decimal" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">Math.Round(in_Quantity * unitRon, 2, MidpointRounding.AwayFromZero)</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <Assign DisplayName="Keep price and supplier ranking fields together" sap2010:WorkflowViewState.IdRef="Assign_5">
+   <Assign.To><OutArgument x:TypeArguments="jn:JObject"><CSharpReference x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">out_Quote</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JObject"><CSharpValue x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">new JObject(new JProperty("supplier_id",in_Offer["supplier_id"]), new JProperty("quantity",in_Quantity), new JProperty("currency",in_Offer["currency"]), new JProperty("unit_price",price), new JProperty("unitRon",unitRon), new JProperty("total",total), new JProperty("lead",in_Offer["lead_time_days"]), new JProperty("reliability",decimal.Parse((string)in_Supplier["on_time_rate"],CultureInfo.InvariantCulture)))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:LogMessage Level="Trace" DisplayName="Trace converted line cost" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">"C-R06 " + (string)in_Offer["supplier_id"] + " price=" + price + " rate=" + rate.ToString(CultureInfo.InvariantCulture) + " total_ron=" + total.ToString("F2",CultureInfo.InvariantCulture)</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+ </Sequence>
+</Activity>

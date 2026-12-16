@@ -1,0 +1,82 @@
+<Activity x:Class="C_R10_CreatePurchaseOrders"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_BaseUrl" Type="InArgument(x:String)"/>
+  <x:Property Name="io_Decisions" Type="InOutArgument(jn:JObject)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <!-- C-R10 -->
+ <Sequence DisplayName="C-R10 • One purchase order per supplier" sap2010:WorkflowViewState.IdRef="Sequence_1" sap2010:Annotation.AnnotationText="Freeze approved lines before writing. Success and failure update only the final decision index.">
+  <Sequence.Variables><Variable Name="approved" x:TypeArguments="jn:JArray"/></Sequence.Variables>
+  <Assign DisplayName="Freeze approved rows in SKU order" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">approved</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">new JArray(io_Decisions.Properties().Select(p =&gt; p.Value).Where(d =&gt; (string)d["outcome"] == "ORDER_CREATED").OrderBy(d =&gt; (string)d["sku"],StringComparer.Ordinal))</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:ForEach x:TypeArguments="x:String" DisplayName="Visit each approved supplier once" sap2010:WorkflowViewState.IdRef="ForEach`1_1">
+   <ui:ForEach.Values><InArgument x:TypeArguments="sc:IEnumerable"><CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">approved.Select(d =&gt; (string)d["supplier_id"]).Distinct(StringComparer.Ordinal).OrderBy(id =&gt; id,StringComparer.Ordinal).ToArray()</CSharpValue></InArgument></ui:ForEach.Values>
+   <ui:ForEach.Body><ActivityAction x:TypeArguments="x:String">
+    <ActivityAction.Argument><DelegateInArgument x:TypeArguments="x:String" Name="supplier"/></ActivityAction.Argument>
+    <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_2">
+     <Sequence.Variables><Variable Name="lines" x:TypeArguments="jn:JArray"/><Variable Name="number" x:TypeArguments="x:String"/></Sequence.Variables>
+     <Assign DisplayName="Collect SKU and quantity across cost centers" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To><OutArgument x:TypeArguments="jn:JArray"><CSharpReference x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">lines</CSharpReference></OutArgument></Assign.To>
+      <Assign.Value><InArgument x:TypeArguments="jn:JArray"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">new JArray(approved.Where(d =&gt; (string)d["supplier_id"] == supplier).Select(d =&gt; new JObject(new JProperty("sku",d["sku"]), new JProperty("quantity",d["quantity"]))))</CSharpValue></InArgument></Assign.Value>
+     </Assign>
+     <ui:InvokeWorkflowFile DisplayName="Create or replay the supplier order" WorkflowFileName="Workflows\SubmitWrite.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+      <ui:InvokeWorkflowFile.Arguments>
+       <InArgument x:TypeArguments="x:String" x:Key="in_Path">purchase-orders</InArgument>
+       <InArgument x:TypeArguments="x:String" x:Key="in_BaseUrl"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">in_BaseUrl</CSharpValue></InArgument>
+       <InArgument x:TypeArguments="x:String" x:Key="in_Key"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">supplier + ":po"</CSharpValue></InArgument>
+       <InArgument x:TypeArguments="jn:JObject" x:Key="in_Payload"><CSharpValue x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">new JObject(new JProperty("supplier_id",supplier),new JProperty("lines",lines))</CSharpValue></InArgument>
+       <OutArgument x:TypeArguments="x:String" x:Key="out_Receipt"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">number</CSharpReference></OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+     </ui:InvokeWorkflowFile>
+     <If DisplayName="Did three confirmed 500s prevent creation?" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">string.IsNullOrEmpty(number)</CSharpValue></InArgument></If.Condition>
+      <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_3">
+       <ui:InvokeWorkflowFile DisplayName="C-R12 • Refer failed order lines" WorkflowFileName="Rules\C_R12_PurchaseOrderFailure.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2">
+        <ui:InvokeWorkflowFile.Arguments>
+         <InArgument x:TypeArguments="jn:JArray" x:Key="in_Lines"><CSharpValue x:TypeArguments="jn:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_8">lines</CSharpValue></InArgument>
+         <InOutArgument x:TypeArguments="jn:JObject" x:Key="io_Decisions"><CSharpReference x:TypeArguments="jn:JObject" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">io_Decisions</CSharpReference></InOutArgument>
+        </ui:InvokeWorkflowFile.Arguments>
+       </ui:InvokeWorkflowFile>
+      </Sequence></If.Then>
+      <If.Else><Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_4">
+       <ui:LogMessage Level="Info" DisplayName="Log confirmed purchase order" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_9">"C-R10 " + supplier + " po_number=" + number + " lines=" + lines.Count</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+       <ui:ForEach x:TypeArguments="jn:JToken" DisplayName="Attach the PO to each purchased item" sap2010:WorkflowViewState.IdRef="ForEach`1_2">
+        <ui:ForEach.Values><InArgument x:TypeArguments="sc:IEnumerable"><CSharpValue x:TypeArguments="sc:IEnumerable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_10">lines</CSharpValue></InArgument></ui:ForEach.Values>
+        <ui:ForEach.Body><ActivityAction x:TypeArguments="jn:JToken">
+         <ActivityAction.Argument><DelegateInArgument x:TypeArguments="jn:JToken" Name="line"/></ActivityAction.Argument>
+         <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Assign DisplayName="Store the returned order number" sap2010:WorkflowViewState.IdRef="Assign_3">
+           <Assign.To><OutArgument x:TypeArguments="jn:JToken"><CSharpReference x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">io_Decisions[(string)line["sku"]]["po_number"]</CSharpReference></OutArgument></Assign.To>
+           <Assign.Value><InArgument x:TypeArguments="jn:JToken"><CSharpValue x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_11">new JValue(number)</CSharpValue></InArgument></Assign.Value>
+          </Assign>
+         </Sequence>
+        </ActivityAction></ui:ForEach.Body>
+       </ui:ForEach>
+      </Sequence></If.Else>
+     </If>
+    </Sequence>
+   </ActivityAction></ui:ForEach.Body>
+  </ui:ForEach>
+ </Sequence>
+</Activity>

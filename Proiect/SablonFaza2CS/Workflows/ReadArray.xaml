@@ -1,0 +1,57 @@
+<Activity x:Class="ReadArray"
+ mc:Ignorable="sap sap2010" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:ui="http://schemas.uipath.com/workflow/activities"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sc="clr-namespace:System.Collections;assembly=System.Private.CoreLib"
+ xmlns:g="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:jn="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json">
+ <x:Members>
+  <x:Property Name="in_BaseUrl" Type="InArgument(x:String)"/>
+  <x:Property Name="in_Path" Type="InArgument(x:String)"/>
+  <x:Property Name="out_Rows" Type="OutArgument(jn:JToken)"/>
+ </x:Members>
+ <TextExpression.NamespacesForImplementation>
+  <sco:Collection x:TypeArguments="x:String">
+   <x:String>System</x:String><x:String>System.Linq</x:String><x:String>System.Globalization</x:String><x:String>System.Collections.Generic</x:String>
+   <x:String>Newtonsoft.Json.Linq</x:String><x:String>Newtonsoft.Json</x:String>
+  </sco:Collection>
+ </TextExpression.NamespacesForImplementation>
+ <TextExpression.ReferencesForImplementation>
+  <sco:Collection x:TypeArguments="AssemblyReference">
+   <AssemblyReference>Microsoft.CSharp</AssemblyReference><AssemblyReference>System.Activities</AssemblyReference><AssemblyReference>System.Private.CoreLib</AssemblyReference>
+   <AssemblyReference>System</AssemblyReference><AssemblyReference>System.Core</AssemblyReference><AssemblyReference>System.Runtime</AssemblyReference><AssemblyReference>System.Private.Uri</AssemblyReference>
+   <AssemblyReference>System.Collections</AssemblyReference><AssemblyReference>System.Linq</AssemblyReference><AssemblyReference>Newtonsoft.Json</AssemblyReference><AssemblyReference>UiPath.System.Activities</AssemblyReference>
+  </sco:Collection>
+ </TextExpression.ReferencesForImplementation>
+ <Sequence DisplayName="Read a complete Hub collection" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence.Variables>
+   <Variable Name="status" x:TypeArguments="x:Int32"/><Variable Name="failed" x:TypeArguments="x:Boolean"/>
+   <Variable Name="raw" x:TypeArguments="x:String"/><Variable Name="filePath" x:TypeArguments="x:String"/><Variable Name="rows" x:TypeArguments="jn:JToken"/>
+  </Sequence.Variables>
+  <ui:InvokeWorkflowFile DisplayName="GET collection through HubRequest" WorkflowFileName="HubRequest.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1">
+   <ui:InvokeWorkflowFile.Arguments>
+    <InArgument x:Key="in_Method" x:TypeArguments="x:String">GET</InArgument>
+    <InArgument x:Key="in_Url" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_1">in_BaseUrl + "/" + in_Path</CSharpValue></InArgument>
+    <InArgument x:Key="in_Body" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_2">string.Empty</CSharpValue></InArgument>
+    <InArgument x:Key="in_IdempotencyKey" x:TypeArguments="x:String"><CSharpValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpValue`1_3">string.Empty</CSharpValue></InArgument>
+    <OutArgument x:Key="out_StatusCode" x:TypeArguments="x:Int32"><CSharpReference x:TypeArguments="x:Int32" sap2010:WorkflowViewState.IdRef="CSharpReference`1_1">status</CSharpReference></OutArgument>
+    <OutArgument x:Key="out_Failed" x:TypeArguments="x:Boolean"><CSharpReference x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpReference`1_2">failed</CSharpReference></OutArgument>
+    <OutArgument x:Key="out_Json" x:TypeArguments="jn:JToken"><CSharpReference x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_3">rows</CSharpReference></OutArgument>
+    <OutArgument x:Key="out_Body" x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_4">raw</CSharpReference></OutArgument>
+    <OutArgument x:Key="out_FilePath" x:TypeArguments="x:String"><CSharpReference x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="CSharpReference`1_5">filePath</CSharpReference></OutArgument>
+   </ui:InvokeWorkflowFile.Arguments>
+  </ui:InvokeWorkflowFile>
+  <If DisplayName="Reject failed reads and unexpected response shapes" sap2010:WorkflowViewState.IdRef="If_1">
+   <If.Condition><InArgument x:TypeArguments="x:Boolean"><CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_4">failed || status != 200 || rows == null || rows.Type != JTokenType.Array</CSharpValue></InArgument></If.Condition>
+   <If.Then><Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Throw DisplayName="Stop before creating orders" sap2010:WorkflowViewState.IdRef="Throw_1"><Throw.Exception><InArgument x:TypeArguments="s:Exception"><CSharpValue x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="CSharpValue`1_5">new Exception("GET /" + in_Path + " expected an array, HTTP " + status + ", retries exhausted=" + failed)</CSharpValue></InArgument></Throw.Exception></Throw>
+   </Sequence></If.Then>
+  </If>
+  <Assign DisplayName="Return the parsed array" sap2010:WorkflowViewState.IdRef="Assign_1">
+   <Assign.To><OutArgument x:TypeArguments="jn:JToken"><CSharpReference x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpReference`1_6">out_Rows</CSharpReference></OutArgument></Assign.To>
+   <Assign.Value><InArgument x:TypeArguments="jn:JToken"><CSharpValue x:TypeArguments="jn:JToken" sap2010:WorkflowViewState.IdRef="CSharpValue`1_6">rows</CSharpValue></InArgument></Assign.Value>
+  </Assign>
+  <ui:LogMessage Level="Trace" DisplayName="Trace returned record count" sap2010:WorkflowViewState.IdRef="LogMessage_1"><ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><CSharpValue x:TypeArguments="x:Object" sap2010:WorkflowViewState.IdRef="CSharpValue`1_7">"GET /" + in_Path + " rows=" + ((JArray)rows).Count</CSharpValue></InArgument></ui:LogMessage.Message></ui:LogMessage>
+ </Sequence>
+</Activity>

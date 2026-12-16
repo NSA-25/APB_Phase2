@@ -1,0 +1,15 @@
+2026-12-16   Project C   University sandbox   Original SablonFaza2CS template
+Manual runner session, UiPath CLI execution of Main.xaml
+Selected output only. Private run URL omitted.
+
+[Information] Data de lucru 2026-11-16 (Monday); context {"run_id":"run_1609d3cdc59181d1","project":"C","suite":"sandbox","business_date":"2026-11-16","spec_version":"1.2.1","status":"open"}
+[Information] Configuratia: {"currency":"RON","horizon_days":30,"price_increase_review_pct":"15.00","max_lead_time_days":{"A":7,"B":14,"C":30},"notification_recipients":{"PROCUREMENT_MANAGER":"achizitii@example.com","WAREHOUSE_MANAGER":"depozit@example.com"}}
+[Information] Sablonul s-a terminat: adaugati aici procesarea proiectului (cate o regula pe workflow, in Rules/).
+[Information] SablonFaza2CS execution ended in: 00:00:01
+
+UiPath result = Success, hasErrors = false, exit code = 0
+Run run_1609d3cdc59181d1  project C  suite sandbox  seed 1286242523  business date 2026-11-16
+TOTAL 0.00 / 12.00  (0.0%)
+
+The starter only reads context and configuration. It submits no business results.
+The completed procurement robot and public suite were outside this checkpoint.
